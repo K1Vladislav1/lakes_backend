@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.4.2
- * Query Engine version: 94a226be1cf2967af2541cca5529f0f7ba866919
+ * Prisma Client JS version: 7.6.0
+ * Query Engine version: 75cbdc1eb7150937890ad5465d861175c6624711
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.4.2",
-  engine: "94a226be1cf2967af2541cca5529f0f7ba866919"
+  client: "7.6.0",
+  engine: "75cbdc1eb7150937890ad5465d861175c6624711"
 }
 
 /**
@@ -387,7 +387,8 @@ export const ModelName = {
   User: 'User',
   WaterBody: 'WaterBody',
   WaterBodyPassport: 'WaterBodyPassport',
-  BioindicationRecord: 'BioindicationRecord'
+  BioindicationRecord: 'BioindicationRecord',
+  WaterBodyProblem: 'WaterBodyProblem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -403,7 +404,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "waterBody" | "waterBodyPassport" | "bioindicationRecord"
+    modelProps: "user" | "waterBody" | "waterBodyPassport" | "bioindicationRecord" | "waterBodyProblem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -703,6 +704,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WaterBodyProblem: {
+      payload: Prisma.$WaterBodyProblemPayload<ExtArgs>
+      fields: Prisma.WaterBodyProblemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WaterBodyProblemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WaterBodyProblemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>
+        }
+        findFirst: {
+          args: Prisma.WaterBodyProblemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WaterBodyProblemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>
+        }
+        findMany: {
+          args: Prisma.WaterBodyProblemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>[]
+        }
+        create: {
+          args: Prisma.WaterBodyProblemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>
+        }
+        createMany: {
+          args: Prisma.WaterBodyProblemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WaterBodyProblemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>[]
+        }
+        delete: {
+          args: Prisma.WaterBodyProblemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>
+        }
+        update: {
+          args: Prisma.WaterBodyProblemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>
+        }
+        deleteMany: {
+          args: Prisma.WaterBodyProblemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WaterBodyProblemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WaterBodyProblemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>[]
+        }
+        upsert: {
+          args: Prisma.WaterBodyProblemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WaterBodyProblemPayload>
+        }
+        aggregate: {
+          args: Prisma.WaterBodyProblemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWaterBodyProblem>
+        }
+        groupBy: {
+          args: Prisma.WaterBodyProblemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WaterBodyProblemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WaterBodyProblemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WaterBodyProblemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -748,7 +823,8 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   avatarUrl: 'avatarUrl',
-  role: 'role'
+  role: 'role',
+  isActive: 'isActive'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -758,9 +834,9 @@ export const WaterBodyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   district: 'district',
-  locationDesc: 'locationDesc',
   latitude: 'latitude',
   longitude: 'longitude',
+  imageUrl: 'imageUrl',
   boundaries: 'boundaries',
   cadastralNumber: 'cadastralNumber'
 } as const
@@ -825,6 +901,22 @@ export const BioindicationRecordScalarFieldEnum = {
 } as const
 
 export type BioindicationRecordScalarFieldEnum = (typeof BioindicationRecordScalarFieldEnum)[keyof typeof BioindicationRecordScalarFieldEnum]
+
+
+export const WaterBodyProblemScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  waterBodyId: 'waterBodyId',
+  title: 'title',
+  description: 'description',
+  severity: 'severity',
+  status: 'status',
+  moderationNote: 'moderationNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WaterBodyProblemScalarFieldEnum = (typeof WaterBodyProblemScalarFieldEnum)[keyof typeof WaterBodyProblemScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -903,6 +995,13 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -941,6 +1040,34 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProblemSeverity'
+ */
+export type EnumProblemSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProblemSeverity'>
+    
+
+
+/**
+ * Reference to a field of type 'ProblemSeverity[]'
+ */
+export type ListEnumProblemSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProblemSeverity[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProblemStatus'
+ */
+export type EnumProblemStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProblemStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ProblemStatus[]'
+ */
+export type ListEnumProblemStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProblemStatus[]'>
     
 
 
@@ -1056,6 +1183,7 @@ export type GlobalOmitConfig = {
   waterBody?: Prisma.WaterBodyOmit
   waterBodyPassport?: Prisma.WaterBodyPassportOmit
   bioindicationRecord?: Prisma.BioindicationRecordOmit
+  waterBodyProblem?: Prisma.WaterBodyProblemOmit
 }
 
 /* Types for Logging */

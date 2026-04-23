@@ -14,7 +14,7 @@ export class CreateUserDto {
 
   @IsOptional()
   @IsString({ message: 'avatarUrl должен быть строкой' })
-  avatarUrl?: string;
+  avatarUrl: string;
 
   @IsOptional()
   @IsIn(['ADMIN', 'CLIENT'], { message: 'Роль может быть только ADMIN или CLIENT' })

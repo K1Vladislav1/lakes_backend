@@ -40,9 +40,9 @@ export type WaterBodyMinAggregateOutputType = {
   id: string | null
   name: string | null
   district: string | null
-  locationDesc: string | null
   latitude: number | null
   longitude: number | null
+  imageUrl: string | null
   cadastralNumber: string | null
 }
 
@@ -50,9 +50,9 @@ export type WaterBodyMaxAggregateOutputType = {
   id: string | null
   name: string | null
   district: string | null
-  locationDesc: string | null
   latitude: number | null
   longitude: number | null
+  imageUrl: string | null
   cadastralNumber: string | null
 }
 
@@ -60,9 +60,9 @@ export type WaterBodyCountAggregateOutputType = {
   id: number
   name: number
   district: number
-  locationDesc: number
   latitude: number
   longitude: number
+  imageUrl: number
   boundaries: number
   cadastralNumber: number
   _all: number
@@ -83,9 +83,9 @@ export type WaterBodyMinAggregateInputType = {
   id?: true
   name?: true
   district?: true
-  locationDesc?: true
   latitude?: true
   longitude?: true
+  imageUrl?: true
   cadastralNumber?: true
 }
 
@@ -93,9 +93,9 @@ export type WaterBodyMaxAggregateInputType = {
   id?: true
   name?: true
   district?: true
-  locationDesc?: true
   latitude?: true
   longitude?: true
+  imageUrl?: true
   cadastralNumber?: true
 }
 
@@ -103,9 +103,9 @@ export type WaterBodyCountAggregateInputType = {
   id?: true
   name?: true
   district?: true
-  locationDesc?: true
   latitude?: true
   longitude?: true
+  imageUrl?: true
   boundaries?: true
   cadastralNumber?: true
   _all?: true
@@ -201,9 +201,9 @@ export type WaterBodyGroupByOutputType = {
   id: string
   name: string
   district: string | null
-  locationDesc: string | null
   latitude: number | null
   longitude: number | null
+  imageUrl: string | null
   boundaries: runtime.JsonValue | null
   cadastralNumber: string | null
   _count: WaterBodyCountAggregateOutputType | null
@@ -213,7 +213,7 @@ export type WaterBodyGroupByOutputType = {
   _max: WaterBodyMaxAggregateOutputType | null
 }
 
-type GetWaterBodyGroupByPayload<T extends WaterBodyGroupByArgs> = Prisma.PrismaPromise<
+export type GetWaterBodyGroupByPayload<T extends WaterBodyGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<WaterBodyGroupByOutputType, T['by']> &
       {
@@ -235,26 +235,28 @@ export type WaterBodyWhereInput = {
   id?: Prisma.StringFilter<"WaterBody"> | string
   name?: Prisma.StringFilter<"WaterBody"> | string
   district?: Prisma.StringNullableFilter<"WaterBody"> | string | null
-  locationDesc?: Prisma.StringNullableFilter<"WaterBody"> | string | null
   latitude?: Prisma.FloatNullableFilter<"WaterBody"> | number | null
   longitude?: Prisma.FloatNullableFilter<"WaterBody"> | number | null
+  imageUrl?: Prisma.StringNullableFilter<"WaterBody"> | string | null
   boundaries?: Prisma.JsonNullableFilter<"WaterBody">
   cadastralNumber?: Prisma.StringNullableFilter<"WaterBody"> | string | null
   passport?: Prisma.XOR<Prisma.WaterBodyPassportNullableScalarRelationFilter, Prisma.WaterBodyPassportWhereInput> | null
   measurements?: Prisma.BioindicationRecordListRelationFilter
+  problems?: Prisma.WaterBodyProblemListRelationFilter
 }
 
 export type WaterBodyOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   district?: Prisma.SortOrderInput | Prisma.SortOrder
-  locationDesc?: Prisma.SortOrderInput | Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   boundaries?: Prisma.SortOrderInput | Prisma.SortOrder
   cadastralNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   passport?: Prisma.WaterBodyPassportOrderByWithRelationInput
   measurements?: Prisma.BioindicationRecordOrderByRelationAggregateInput
+  problems?: Prisma.WaterBodyProblemOrderByRelationAggregateInput
 }
 
 export type WaterBodyWhereUniqueInput = Prisma.AtLeast<{
@@ -264,22 +266,23 @@ export type WaterBodyWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.WaterBodyWhereInput | Prisma.WaterBodyWhereInput[]
   name?: Prisma.StringFilter<"WaterBody"> | string
   district?: Prisma.StringNullableFilter<"WaterBody"> | string | null
-  locationDesc?: Prisma.StringNullableFilter<"WaterBody"> | string | null
   latitude?: Prisma.FloatNullableFilter<"WaterBody"> | number | null
   longitude?: Prisma.FloatNullableFilter<"WaterBody"> | number | null
+  imageUrl?: Prisma.StringNullableFilter<"WaterBody"> | string | null
   boundaries?: Prisma.JsonNullableFilter<"WaterBody">
   cadastralNumber?: Prisma.StringNullableFilter<"WaterBody"> | string | null
   passport?: Prisma.XOR<Prisma.WaterBodyPassportNullableScalarRelationFilter, Prisma.WaterBodyPassportWhereInput> | null
   measurements?: Prisma.BioindicationRecordListRelationFilter
+  problems?: Prisma.WaterBodyProblemListRelationFilter
 }, "id">
 
 export type WaterBodyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   district?: Prisma.SortOrderInput | Prisma.SortOrder
-  locationDesc?: Prisma.SortOrderInput | Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   boundaries?: Prisma.SortOrderInput | Prisma.SortOrder
   cadastralNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.WaterBodyCountOrderByAggregateInput
@@ -296,9 +299,9 @@ export type WaterBodyScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"WaterBody"> | string
   name?: Prisma.StringWithAggregatesFilter<"WaterBody"> | string
   district?: Prisma.StringNullableWithAggregatesFilter<"WaterBody"> | string | null
-  locationDesc?: Prisma.StringNullableWithAggregatesFilter<"WaterBody"> | string | null
   latitude?: Prisma.FloatNullableWithAggregatesFilter<"WaterBody"> | number | null
   longitude?: Prisma.FloatNullableWithAggregatesFilter<"WaterBody"> | number | null
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"WaterBody"> | string | null
   boundaries?: Prisma.JsonNullableWithAggregatesFilter<"WaterBody">
   cadastralNumber?: Prisma.StringNullableWithAggregatesFilter<"WaterBody"> | string | null
 }
@@ -307,61 +310,65 @@ export type WaterBodyCreateInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
   passport?: Prisma.WaterBodyPassportCreateNestedOneWithoutWaterBodyInput
   measurements?: Prisma.BioindicationRecordCreateNestedManyWithoutWaterBodyInput
+  problems?: Prisma.WaterBodyProblemCreateNestedManyWithoutWaterBodyInput
 }
 
 export type WaterBodyUncheckedCreateInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
   passport?: Prisma.WaterBodyPassportUncheckedCreateNestedOneWithoutWaterBodyInput
   measurements?: Prisma.BioindicationRecordUncheckedCreateNestedManyWithoutWaterBodyInput
+  problems?: Prisma.WaterBodyProblemUncheckedCreateNestedManyWithoutWaterBodyInput
 }
 
 export type WaterBodyUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passport?: Prisma.WaterBodyPassportUpdateOneWithoutWaterBodyNestedInput
   measurements?: Prisma.BioindicationRecordUpdateManyWithoutWaterBodyNestedInput
+  problems?: Prisma.WaterBodyProblemUpdateManyWithoutWaterBodyNestedInput
 }
 
 export type WaterBodyUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passport?: Prisma.WaterBodyPassportUncheckedUpdateOneWithoutWaterBodyNestedInput
   measurements?: Prisma.BioindicationRecordUncheckedUpdateManyWithoutWaterBodyNestedInput
+  problems?: Prisma.WaterBodyProblemUncheckedUpdateManyWithoutWaterBodyNestedInput
 }
 
 export type WaterBodyCreateManyInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
 }
@@ -370,9 +377,9 @@ export type WaterBodyUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -381,9 +388,9 @@ export type WaterBodyUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -392,9 +399,9 @@ export type WaterBodyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   district?: Prisma.SortOrder
-  locationDesc?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   boundaries?: Prisma.SortOrder
   cadastralNumber?: Prisma.SortOrder
 }
@@ -408,9 +415,9 @@ export type WaterBodyMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   district?: Prisma.SortOrder
-  locationDesc?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   cadastralNumber?: Prisma.SortOrder
 }
 
@@ -418,9 +425,9 @@ export type WaterBodyMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   district?: Prisma.SortOrder
-  locationDesc?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
   cadastralNumber?: Prisma.SortOrder
 }
 
@@ -470,28 +477,44 @@ export type WaterBodyUpdateOneRequiredWithoutMeasurementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WaterBodyUpdateToOneWithWhereWithoutMeasurementsInput, Prisma.WaterBodyUpdateWithoutMeasurementsInput>, Prisma.WaterBodyUncheckedUpdateWithoutMeasurementsInput>
 }
 
+export type WaterBodyCreateNestedOneWithoutProblemsInput = {
+  create?: Prisma.XOR<Prisma.WaterBodyCreateWithoutProblemsInput, Prisma.WaterBodyUncheckedCreateWithoutProblemsInput>
+  connectOrCreate?: Prisma.WaterBodyCreateOrConnectWithoutProblemsInput
+  connect?: Prisma.WaterBodyWhereUniqueInput
+}
+
+export type WaterBodyUpdateOneRequiredWithoutProblemsNestedInput = {
+  create?: Prisma.XOR<Prisma.WaterBodyCreateWithoutProblemsInput, Prisma.WaterBodyUncheckedCreateWithoutProblemsInput>
+  connectOrCreate?: Prisma.WaterBodyCreateOrConnectWithoutProblemsInput
+  upsert?: Prisma.WaterBodyUpsertWithoutProblemsInput
+  connect?: Prisma.WaterBodyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WaterBodyUpdateToOneWithWhereWithoutProblemsInput, Prisma.WaterBodyUpdateWithoutProblemsInput>, Prisma.WaterBodyUncheckedUpdateWithoutProblemsInput>
+}
+
 export type WaterBodyCreateWithoutPassportInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
   measurements?: Prisma.BioindicationRecordCreateNestedManyWithoutWaterBodyInput
+  problems?: Prisma.WaterBodyProblemCreateNestedManyWithoutWaterBodyInput
 }
 
 export type WaterBodyUncheckedCreateWithoutPassportInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
   measurements?: Prisma.BioindicationRecordUncheckedCreateNestedManyWithoutWaterBodyInput
+  problems?: Prisma.WaterBodyProblemUncheckedCreateNestedManyWithoutWaterBodyInput
 }
 
 export type WaterBodyCreateOrConnectWithoutPassportInput = {
@@ -514,48 +537,52 @@ export type WaterBodyUpdateWithoutPassportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurements?: Prisma.BioindicationRecordUpdateManyWithoutWaterBodyNestedInput
+  problems?: Prisma.WaterBodyProblemUpdateManyWithoutWaterBodyNestedInput
 }
 
 export type WaterBodyUncheckedUpdateWithoutPassportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurements?: Prisma.BioindicationRecordUncheckedUpdateManyWithoutWaterBodyNestedInput
+  problems?: Prisma.WaterBodyProblemUncheckedUpdateManyWithoutWaterBodyNestedInput
 }
 
 export type WaterBodyCreateWithoutMeasurementsInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
   passport?: Prisma.WaterBodyPassportCreateNestedOneWithoutWaterBodyInput
+  problems?: Prisma.WaterBodyProblemCreateNestedManyWithoutWaterBodyInput
 }
 
 export type WaterBodyUncheckedCreateWithoutMeasurementsInput = {
   id?: string
   name: string
   district?: string | null
-  locationDesc?: string | null
   latitude?: number | null
   longitude?: number | null
+  imageUrl?: string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: string | null
   passport?: Prisma.WaterBodyPassportUncheckedCreateNestedOneWithoutWaterBodyInput
+  problems?: Prisma.WaterBodyProblemUncheckedCreateNestedManyWithoutWaterBodyInput
 }
 
 export type WaterBodyCreateOrConnectWithoutMeasurementsInput = {
@@ -578,24 +605,94 @@ export type WaterBodyUpdateWithoutMeasurementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passport?: Prisma.WaterBodyPassportUpdateOneWithoutWaterBodyNestedInput
+  problems?: Prisma.WaterBodyProblemUpdateManyWithoutWaterBodyNestedInput
 }
 
 export type WaterBodyUncheckedUpdateWithoutMeasurementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationDesc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passport?: Prisma.WaterBodyPassportUncheckedUpdateOneWithoutWaterBodyNestedInput
+  problems?: Prisma.WaterBodyProblemUncheckedUpdateManyWithoutWaterBodyNestedInput
+}
+
+export type WaterBodyCreateWithoutProblemsInput = {
+  id?: string
+  name: string
+  district?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  imageUrl?: string | null
+  boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cadastralNumber?: string | null
+  passport?: Prisma.WaterBodyPassportCreateNestedOneWithoutWaterBodyInput
+  measurements?: Prisma.BioindicationRecordCreateNestedManyWithoutWaterBodyInput
+}
+
+export type WaterBodyUncheckedCreateWithoutProblemsInput = {
+  id?: string
+  name: string
+  district?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  imageUrl?: string | null
+  boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cadastralNumber?: string | null
+  passport?: Prisma.WaterBodyPassportUncheckedCreateNestedOneWithoutWaterBodyInput
+  measurements?: Prisma.BioindicationRecordUncheckedCreateNestedManyWithoutWaterBodyInput
+}
+
+export type WaterBodyCreateOrConnectWithoutProblemsInput = {
+  where: Prisma.WaterBodyWhereUniqueInput
+  create: Prisma.XOR<Prisma.WaterBodyCreateWithoutProblemsInput, Prisma.WaterBodyUncheckedCreateWithoutProblemsInput>
+}
+
+export type WaterBodyUpsertWithoutProblemsInput = {
+  update: Prisma.XOR<Prisma.WaterBodyUpdateWithoutProblemsInput, Prisma.WaterBodyUncheckedUpdateWithoutProblemsInput>
+  create: Prisma.XOR<Prisma.WaterBodyCreateWithoutProblemsInput, Prisma.WaterBodyUncheckedCreateWithoutProblemsInput>
+  where?: Prisma.WaterBodyWhereInput
+}
+
+export type WaterBodyUpdateToOneWithWhereWithoutProblemsInput = {
+  where?: Prisma.WaterBodyWhereInput
+  data: Prisma.XOR<Prisma.WaterBodyUpdateWithoutProblemsInput, Prisma.WaterBodyUncheckedUpdateWithoutProblemsInput>
+}
+
+export type WaterBodyUpdateWithoutProblemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passport?: Prisma.WaterBodyPassportUpdateOneWithoutWaterBodyNestedInput
+  measurements?: Prisma.BioindicationRecordUpdateManyWithoutWaterBodyNestedInput
+}
+
+export type WaterBodyUncheckedUpdateWithoutProblemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundaries?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  cadastralNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passport?: Prisma.WaterBodyPassportUncheckedUpdateOneWithoutWaterBodyNestedInput
+  measurements?: Prisma.BioindicationRecordUncheckedUpdateManyWithoutWaterBodyNestedInput
 }
 
 
@@ -605,10 +702,12 @@ export type WaterBodyUncheckedUpdateWithoutMeasurementsInput = {
 
 export type WaterBodyCountOutputType = {
   measurements: number
+  problems: number
 }
 
 export type WaterBodyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   measurements?: boolean | WaterBodyCountOutputTypeCountMeasurementsArgs
+  problems?: boolean | WaterBodyCountOutputTypeCountProblemsArgs
 }
 
 /**
@@ -628,18 +727,26 @@ export type WaterBodyCountOutputTypeCountMeasurementsArgs<ExtArgs extends runtim
   where?: Prisma.BioindicationRecordWhereInput
 }
 
+/**
+ * WaterBodyCountOutputType without action
+ */
+export type WaterBodyCountOutputTypeCountProblemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WaterBodyProblemWhereInput
+}
+
 
 export type WaterBodySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   district?: boolean
-  locationDesc?: boolean
   latitude?: boolean
   longitude?: boolean
+  imageUrl?: boolean
   boundaries?: boolean
   cadastralNumber?: boolean
   passport?: boolean | Prisma.WaterBody$passportArgs<ExtArgs>
   measurements?: boolean | Prisma.WaterBody$measurementsArgs<ExtArgs>
+  problems?: boolean | Prisma.WaterBody$problemsArgs<ExtArgs>
   _count?: boolean | Prisma.WaterBodyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["waterBody"]>
 
@@ -647,9 +754,9 @@ export type WaterBodySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id?: boolean
   name?: boolean
   district?: boolean
-  locationDesc?: boolean
   latitude?: boolean
   longitude?: boolean
+  imageUrl?: boolean
   boundaries?: boolean
   cadastralNumber?: boolean
 }, ExtArgs["result"]["waterBody"]>
@@ -658,9 +765,9 @@ export type WaterBodySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id?: boolean
   name?: boolean
   district?: boolean
-  locationDesc?: boolean
   latitude?: boolean
   longitude?: boolean
+  imageUrl?: boolean
   boundaries?: boolean
   cadastralNumber?: boolean
 }, ExtArgs["result"]["waterBody"]>
@@ -669,17 +776,18 @@ export type WaterBodySelectScalar = {
   id?: boolean
   name?: boolean
   district?: boolean
-  locationDesc?: boolean
   latitude?: boolean
   longitude?: boolean
+  imageUrl?: boolean
   boundaries?: boolean
   cadastralNumber?: boolean
 }
 
-export type WaterBodyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "district" | "locationDesc" | "latitude" | "longitude" | "boundaries" | "cadastralNumber", ExtArgs["result"]["waterBody"]>
+export type WaterBodyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "district" | "latitude" | "longitude" | "imageUrl" | "boundaries" | "cadastralNumber", ExtArgs["result"]["waterBody"]>
 export type WaterBodyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   passport?: boolean | Prisma.WaterBody$passportArgs<ExtArgs>
   measurements?: boolean | Prisma.WaterBody$measurementsArgs<ExtArgs>
+  problems?: boolean | Prisma.WaterBody$problemsArgs<ExtArgs>
   _count?: boolean | Prisma.WaterBodyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WaterBodyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -690,14 +798,15 @@ export type $WaterBodyPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     passport: Prisma.$WaterBodyPassportPayload<ExtArgs> | null
     measurements: Prisma.$BioindicationRecordPayload<ExtArgs>[]
+    problems: Prisma.$WaterBodyProblemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     district: string | null
-    locationDesc: string | null
     latitude: number | null
     longitude: number | null
+    imageUrl: string | null
     boundaries: runtime.JsonValue | null
     cadastralNumber: string | null
   }, ExtArgs["result"]["waterBody"]>
@@ -1096,6 +1205,7 @@ export interface Prisma__WaterBodyClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   passport<T extends Prisma.WaterBody$passportArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WaterBody$passportArgs<ExtArgs>>): Prisma.Prisma__WaterBodyPassportClient<runtime.Types.Result.GetResult<Prisma.$WaterBodyPassportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   measurements<T extends Prisma.WaterBody$measurementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WaterBody$measurementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BioindicationRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  problems<T extends Prisma.WaterBody$problemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WaterBody$problemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WaterBodyProblemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1128,9 +1238,9 @@ export interface WaterBodyFieldRefs {
   readonly id: Prisma.FieldRef<"WaterBody", 'String'>
   readonly name: Prisma.FieldRef<"WaterBody", 'String'>
   readonly district: Prisma.FieldRef<"WaterBody", 'String'>
-  readonly locationDesc: Prisma.FieldRef<"WaterBody", 'String'>
   readonly latitude: Prisma.FieldRef<"WaterBody", 'Float'>
   readonly longitude: Prisma.FieldRef<"WaterBody", 'Float'>
+  readonly imageUrl: Prisma.FieldRef<"WaterBody", 'String'>
   readonly boundaries: Prisma.FieldRef<"WaterBody", 'Json'>
   readonly cadastralNumber: Prisma.FieldRef<"WaterBody", 'String'>
 }
@@ -1329,6 +1439,11 @@ export type WaterBodyFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Skip the first `n` WaterBodies.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of WaterBodies.
+   */
   distinct?: Prisma.WaterBodyScalarFieldEnum | Prisma.WaterBodyScalarFieldEnum[]
 }
 
@@ -1561,6 +1676,30 @@ export type WaterBody$measurementsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.BioindicationRecordScalarFieldEnum | Prisma.BioindicationRecordScalarFieldEnum[]
+}
+
+/**
+ * WaterBody.problems
+ */
+export type WaterBody$problemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WaterBodyProblem
+   */
+  select?: Prisma.WaterBodyProblemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WaterBodyProblem
+   */
+  omit?: Prisma.WaterBodyProblemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WaterBodyProblemInclude<ExtArgs> | null
+  where?: Prisma.WaterBodyProblemWhereInput
+  orderBy?: Prisma.WaterBodyProblemOrderByWithRelationInput | Prisma.WaterBodyProblemOrderByWithRelationInput[]
+  cursor?: Prisma.WaterBodyProblemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WaterBodyProblemScalarFieldEnum | Prisma.WaterBodyProblemScalarFieldEnum[]
 }
 
 /**

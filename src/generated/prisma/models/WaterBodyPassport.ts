@@ -359,7 +359,7 @@ export type WaterBodyPassportGroupByOutputType = {
   _max: WaterBodyPassportMaxAggregateOutputType | null
 }
 
-type GetWaterBodyPassportGroupByPayload<T extends WaterBodyPassportGroupByArgs> = Prisma.PrismaPromise<
+export type GetWaterBodyPassportGroupByPayload<T extends WaterBodyPassportGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<WaterBodyPassportGroupByOutputType, T['by']> &
       {
@@ -1732,6 +1732,11 @@ export type WaterBodyPassportFindManyArgs<ExtArgs extends runtime.Types.Extensio
    * Skip the first `n` WaterBodyPassports.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of WaterBodyPassports.
+   */
   distinct?: Prisma.WaterBodyPassportScalarFieldEnum | Prisma.WaterBodyPassportScalarFieldEnum[]
 }
 

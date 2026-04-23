@@ -11,7 +11,8 @@ export class WaterBodiesService {
     return this.prisma.waterBody.findMany({
       include: {
         passport: true,
-        measurements:true
+        measurements: true,
+        problems: true,
       },
     });
   }
@@ -24,6 +25,7 @@ export class WaterBodiesService {
         measurements: {
           orderBy: { recordDate: 'desc' },
         },
+        problems: true,
       },
     });
 

@@ -7,13 +7,16 @@ import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { WaterBodiesModule } from './water-bodies/water-bodies.module';
+import { ProblemsModule } from './problems/problems.module';
 
 @Module({
+  
   imports: [ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
     UsersModule,
     AuthModule,
-    WaterBodiesModule],
+    WaterBodiesModule,
+    ProblemsModule],
   controllers: [AppController],
   providers: [AppService, PrismaService],
 })

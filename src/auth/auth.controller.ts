@@ -17,6 +17,11 @@ export class AuthController {
     return this.authService.login(body);
   }
 
+  @Post('admin-login')
+  adminLogin(@Body() body: LoginDto) {
+    return this.authService.adminLogin(body);
+  }
+
   @UseGuards(JwtRefreshGuard)
   @Post('refresh')
   refresh(@Req() req: any) {

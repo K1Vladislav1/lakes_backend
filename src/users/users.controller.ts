@@ -1,16 +1,10 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  NotFoundException,
-  Param,
-  Patch,
-  Post,
-} from '@nestjs/common';
+import { Body, Controller, Delete, Get, NotFoundException,Param, Patch, Post, Req,
+  UseGuards,} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('users')
 export class UsersController {
@@ -19,6 +13,46 @@ export class UsersController {
   @Get()
   async findAll() {
     return this.usersService.findAll();
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('me')
+  async getProfile(@Req() req: any) {
+    const user = await this.usersService.findById(req.user.userId);
+
+    if (!user) {
+      throw new NotFoundException(`Пользователь не найден`);
+    }
+
+    return {
+      id: user.id,
+      login: user.login,
+      email: user.email,
+      avatarUrl: user.avatarUrl,
+      role: user.role,
+      isActive: user.isActive,
+    };
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('me')
+  async updateProfile(@Req() req: any, @Body() body: UpdateProfileDto) {
+    const existing = await this.usersService.findById(req.user.userId);
+
+    if (!existing) {
+      throw new NotFoundException(`Пользователь не найден`);
+    }
+
+    const updated = await this.usersService.update(req.user.userId, body);
+
+    return {
+      id: updated.id,
+      login: updated.login,
+      email: updated.email,
+      avatarUrl: updated.avatarUrl,
+      role: updated.role,
+      isActive: updated.isActive,
+    };
   }
 
   @Get(':id')
@@ -35,6 +69,7 @@ export class UsersController {
       email: user.email,
       avatarUrl: user.avatarUrl,
       role: user.role,
+      isActive: user.isActive,
     };
   }
 
@@ -48,6 +83,7 @@ export class UsersController {
       email: user.email,
       avatarUrl: user.avatarUrl,
       role: user.role,
+      isActive: user.isActive,
     };
   }
 
@@ -67,6 +103,41 @@ export class UsersController {
       email: updated.email,
       avatarUrl: updated.avatarUrl,
       role: updated.role,
+      isActive: updated.isActive,
+    };
+  }
+
+  @Patch(':id/block')
+  async block(@Param('id') id: string) {
+    const existing = await this.usersService.findById(id);
+
+    if (!existing) {
+      throw new NotFoundException(`Пользователь с id ${id} не найден`);
+    }
+
+    const updated = await this.usersService.block(id);
+
+    return {
+      id: updated.id,
+      isActive: updated.isActive,
+      message: 'Пользователь заблокирован',
+    };
+  }
+
+  @Patch(':id/unblock')
+  async unblock(@Param('id') id: string) {
+    const existing = await this.usersService.findById(id);
+
+    if (!existing) {
+      throw new NotFoundException(`Пользователь с id ${id} не найден`);
+    }
+
+    const updated = await this.usersService.unblock(id);
+
+    return {
+      id: updated.id,
+      isActive: updated.isActive,
+      message: 'Пользователь разблокирован',
     };
   }
 

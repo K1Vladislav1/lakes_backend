@@ -19,108 +19,143 @@ enum Role {
   CLIENT
 }
 
+enum ProblemSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ProblemStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// 👤 Пользователи
 model User {
-  id       String @id @default(uuid())
-  login    String @unique
-  email    String @unique
-  password String
-  avatarUrl String? @map("avatar_url")
-  role     Role   @default(CLIENT)
-  
+  id        String  @id @default(uuid()) // Уникальный ID пользователя
+  login     String  @unique // Логин пользователя
+  email     String  @unique // Email пользователя
+  password  String  // Пароль пользователя
+  avatarUrl String? @map("avatar_url") // Аватар пользователя
+  role      Role    @default(CLIENT) // Роль пользователя
+  isActive  Boolean @default(true) @map("is_active") // Активен ли пользователь
+
+  problems  WaterBodyProblem[] // Жалобы / проблемы, созданные пользователем
+
   @@map("users")
 }
 
 
+// 🌊 Водоёмы
 model WaterBody {
-  id              String   @id @default(uuid())
-  name            String   // Наименование водоема
-  district        String?  // Район
-  locationDesc    String?  @map("location_desc") // Расположение
-  
+  id              String  @id @default(uuid()) // Уникальный ID водоема
+  name            String  // Наименование водоема
+  district        String? // Район
+  latitude        Float?  // Широта
+  longitude       Float?  // Долгота
+  imageUrl        String? @map("image_url") // Ссылка на картинку водоема
+  boundaries      Json?   // Границы водоема в формате JSON
+  cadastralNumber String? @map("cadastral_number") // Кадастровый номер
 
-  latitude        Float?   
-  longitude       Float?   
-  boundaries      Json?    
-  
-  cadastralNumber String?  @map("cadastral_number") // Кадастровый номер
-
-  passport        WaterBodyPassport?
-  measurements    BioindicationRecord[]
+  passport        WaterBodyPassport?   // Паспорт водоема
+  measurements    BioindicationRecord[] // Экологические записи / измерения
+  problems        WaterBodyProblem[]   // Жалобы / проблемы по водоему
 
   @@map("water_bodies")
 }
 
+// 📝 Паспорт водоёма
 model WaterBodyPassport {
-  id                 String   @id @default(uuid())
-  waterBodyId        String   @unique @map("water_body_id")
-  waterBody          WaterBody @relation(fields: [waterBodyId], references: [id], onDelete: Cascade)
+  id                   String    @id @default(uuid()) // Уникальный ID паспорта
+  waterBodyId          String    @unique @map("water_body_id") // ID водоема
+  waterBody            WaterBody @relation(fields: [waterBodyId], references: [id], onDelete: Cascade) // Связь с водоемом
 
-  // Морфометрические характеристики
-  area               Float?   @map("area_ha")               // Площадь, га
-  overgrowthArea     Float?   @map("overgrowth_area_ha")    // Площадь заростания, га
-  altitude           Float?   @map("altitude_m")            // Высота над уровнем моря, м
-  length             Float?   @map("length_km")             // Длина, км
-  maxWidth           Float?   @map("max_width_km")          // Наибольшая ширина, км
-  coastlineLength    Float?   @map("coastline_length_km")   // Длина береговой линии, км
-  coastlineDev       Float?   @map("coastline_development") // Развитие береговой линии
-  catchmentArea      Float?   @map("catchment_area_sq_km")  // Водосборная площадь, кв. км
-  currentDepth       Float?   @map("current_depth_m")       // Глубина, м
-  maxDepth           Float?   @map("max_depth_m")           // Максимальная глубина, м
-  avgDepth           Float?   @map("avg_depth_m")           // Средняя глубина, м
-  volume             Float?   @map("volume_mln_m3")         // Объем водной массы, млн. м3
+  area                 Float?    @map("area_ha") // Площадь, га
+  overgrowthArea       Float?    @map("overgrowth_area_ha") // Площадь зарастания, га
+  altitude             Float?    @map("altitude_m") // Высота над уровнем моря, м
+  length               Float?    @map("length_km") // Длина, км
+  maxWidth             Float?    @map("max_width_km") // Максимальная ширина, км
+  coastlineLength      Float?    @map("coastline_length_km") // Длина береговой линии, км
+  coastlineDev         Float?    @map("coastline_development") // Развитие береговой линии
+  catchmentArea        Float?    @map("catchment_area_sq_km") // Водосборная площадь, кв. км
+  currentDepth         Float?    @map("current_depth_m") // Текущая глубина, м
+  maxDepth             Float?    @map("max_depth_m") // Максимальная глубина, м
+  avgDepth             Float?    @map("avg_depth_m") // Средняя глубина, м
+  volume               Float?    @map("volume_mln_m3") // Объем водной массы, млн. м3
 
-  // Основные гидрологические и хозяйственные характеристики
-  fisheryType        String?  @map("fishery_type")          // Вид рыбного хозяйства
-  fishProductivity   Float?   @map("fish_productivity")     // Рыбопродуктивность водоема, кг/га
-  economicDesc       String?  @db.Text @map("economic_desc")// Хозяйственная характеристика
-  waterProtectionZone String? @map("water_protection_zone") // Водоохранные зоны
-  waterProtectionStrip String? @map("water_protection_strip")// Водоохранные полосы
+  fisheryType          String?   @map("fishery_type") // Вид рыбного хозяйства
+  fishProductivity     Float?    @map("fish_productivity") // Рыбопродуктивность
+  economicDesc         String?   @db.Text @map("economic_desc") // Хозяйственная характеристика
+  waterProtectionZone  String?   @map("water_protection_zone") // Водоохранные зоны
+  waterProtectionStrip String?   @map("water_protection_strip") // Водоохранные полосы
 
-  // Видовой состав фауны (общий/исторический)
-  ichthyofauna       String?  @db.Text                      // Ихтиофауна
-  mammals            String?  @db.Text                      // Млекопитающие
-  invertebrates      String?  @db.Text                      // Беспозвоночные водные животные
+  ichthyofauna         String?   @db.Text // Ихтиофауна
+  mammals              String?   @db.Text // Млекопитающие
+  invertebrates        String?   @db.Text // Беспозвоночные водные животные
 
   @@map("water_body_passports")
 }
 
 // --- 🔬 ЭКОЛОГИЧЕСКИЕ ЗАМЕРЫ (Динамичные показатели) ---
+// 🧪 Биозаписи / измерения
 model BioindicationRecord {
-  id                 String   @id @default(uuid())
-  waterBodyId        String   @map("water_body_id")
-  waterBody          WaterBody @relation(fields: [waterBodyId], references: [id], onDelete: Cascade)
-  
-  recordDate         DateTime @default(now()) @map("record_date") // Дата забора
+  id                 String    @id @default(uuid()) // Уникальный ID записи
+  waterBodyId        String    @map("water_body_id") // ID водоема
+  waterBody          WaterBody @relation(fields: [waterBodyId], references: [id], onDelete: Cascade) // Связь с водоемом
 
-  // Химические показатели
-  ph                 Float?  
-  turbidity          Float?
-  dissolvedGases     String?  @map("dissolved_gases")       // Растворенные газы, мг/дм3
-  biogenicCompounds  String?  @map("biogenic_compounds")    // Биогенные соединения, мг/дм3
-  permanganateOxid   Float?   @map("permanganate_oxid")     // Перменганатная окисляемость, мг/дм3
-  
-  // Ионный состав и минерализация воды
-  mineralization     Float?   // Минерализация, мг/дм3
-  salinity           Float?   // Солёность
-  hardness           Float?   // Жесткость, мг-экв./дм3
-  calcium            Float?   // Кальций, мг/дм3
-  magnesium          Float?   // Магний, мг/дм3
-  chlorides          Float?   // Хлорид, мг/дм3
-  sulfates           Float?   // Сульфаты, мг/дм3
-  hydrocarbonates    Float?   // Гидрокарбонаты, мг/дм3
-  potassiumSodium    Float?   @map("potassium_sodium")      // Калий + Натрий, мг/дм3
+  recordDate         DateTime  @default(now()) @map("record_date") // Дата записи / отбора
 
-  // Характер и степень зарастания
-  overgrowthPercent  Float?   @map("overgrowth_percent")    // Процент зарастаемости, %
-  overgrowthDegree   String?  @map("overgrowth_degree")     // Степень зарастания
-  
-  // Биология и планктон
-  phytoplanktonDev   String?  @map("phytoplankton_dev")     // Степень развития фитопланктона (цветение воды)
-  zooplanktonTaxa    String?  @db.Text @map("zooplankton_taxa") // Таксономический состав зоопланктона
-  zooplanktonGroups  String?  @db.Text @map("zooplankton_groups") // Основные группы зоопланктона
-  zoobenthosTaxa     String?  @db.Text @map("zoobenthos_taxa")   // Таксономический состав зообентоса
-  zoobenthosGroups   String?  @db.Text @map("zoobenthos_groups") // Основные группы зообентоса
-  trophicStatus      String?  @map("trophic_status")        // Оценка трофности водоемов по биом
+  ph                 Float?    // pH воды
+  turbidity          Float?    // Мутность
+  dissolvedGases     String?   @map("dissolved_gases") // Растворенные газы
+  biogenicCompounds  String?   @map("biogenic_compounds") // Биогенные соединения
+  permanganateOxid   Float?    @map("permanganate_oxid") // Перманганатная окисляемость
+
+  mineralization     Float?    // Минерализация
+  salinity           Float?    // Солёность
+  hardness           Float?    // Жесткость
+  calcium            Float?    // Кальций
+  magnesium          Float?    // Магний
+  chlorides          Float?    // Хлориды
+  sulfates           Float?    // Сульфаты
+  hydrocarbonates    Float?    // Гидрокарбонаты
+  potassiumSodium    Float?    @map("potassium_sodium") // Калий + натрий
+
+  overgrowthPercent  Float?    @map("overgrowth_percent") // Процент зарастания
+  overgrowthDegree   String?   @map("overgrowth_degree") // Степень зарастания
+
+  phytoplanktonDev   String?   @map("phytoplankton_dev") // Развитие фитопланктона
+  zooplanktonTaxa    String?   @db.Text @map("zooplankton_taxa") // Таксономический состав зоопланктона
+  zooplanktonGroups  String?   @db.Text @map("zooplankton_groups") // Основные группы зоопланктона
+  zoobenthosTaxa     String?   @db.Text @map("zoobenthos_taxa") // Таксономический состав зообентоса
+  zoobenthosGroups   String?   @db.Text @map("zoobenthos_groups") // Основные группы зообентоса
+  trophicStatus      String?   @map("trophic_status") // Трофический статус водоема
 
   @@map("bioindication_records")
+}
+
+// ⚠️ Жалобы и проблемы водоёмов
+model WaterBodyProblem {
+  id             String        @id @default(uuid()) // Уникальный ID жалобы / проблемы
+  userId         String        @map("user_id") // ID пользователя, который создал жалобу
+  waterBodyId    String        @map("water_body_id") // ID водоема, к которому относится жалоба
+
+  title          String           // Короткий заголовок проблемы
+  description    String           @db.Text // Подробное описание проблемы
+  severity       ProblemSeverity  @default(MEDIUM) // Серьезность проблемы: LOW, MEDIUM, HIGH
+
+  status         ProblemStatus    @default(PENDING) // Статус проверки: PENDING, APPROVED, REJECTED
+  moderationNote String?          @db.Text @map("moderation_note") // Комментарий администратора после проверки
+
+  createdAt      DateTime      @default(now()) @map("created_at") // Дата создания жалобы
+  updatedAt      DateTime      @updatedAt @map("updated_at") // Дата последнего обновления
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade) // Связь с пользователем
+  waterBody      WaterBody     @relation(fields: [waterBodyId], references: [id], onDelete: Cascade) // Связь с водоемом
+
+  @@index([userId])
+  @@index([waterBodyId])
+  @@index([status])
+  @@map("water_body_problems")
 }

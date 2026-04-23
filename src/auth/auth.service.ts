@@ -79,7 +79,38 @@ async login(data: LoginDto) {
     tokens,
   };
 }
+async adminLogin(data: LoginDto) {
+  const user = await this.usersService.findByEmail(data.email);
 
+  if (!user) {
+    throw new UnauthorizedException('Неверный email или пароль');
+  }
+
+  const isPasswordValid = await bcrypt.compare(data.password, user.password);
+
+  if (!isPasswordValid) {
+    throw new UnauthorizedException('Неверный email или пароль');
+  }
+
+  // ❗ ПРОВЕРКА РОЛИ
+  if (user.role !== 'ADMIN') {
+    throw new UnauthorizedException('Доступ разрешён только администратору');
+  }
+
+  const { password, ...userWithoutPassword } = user;
+
+  const tokens = await this.generateTokens(
+    user.id,
+    user.login,
+    user.email,
+    user.role,
+  );
+
+  return {
+    user: userWithoutPassword,
+    tokens,
+  };
+}
   async refreshTokens(userId: string) {
     const user = await this.usersService.findById(userId);
 

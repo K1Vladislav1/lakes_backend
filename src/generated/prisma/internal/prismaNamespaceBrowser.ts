@@ -54,7 +54,8 @@ export const ModelName = {
   User: 'User',
   WaterBody: 'WaterBody',
   WaterBodyPassport: 'WaterBodyPassport',
-  BioindicationRecord: 'BioindicationRecord'
+  BioindicationRecord: 'BioindicationRecord',
+  WaterBodyProblem: 'WaterBodyProblem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -79,7 +80,8 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   avatarUrl: 'avatarUrl',
-  role: 'role'
+  role: 'role',
+  isActive: 'isActive'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -89,9 +91,9 @@ export const WaterBodyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   district: 'district',
-  locationDesc: 'locationDesc',
   latitude: 'latitude',
   longitude: 'longitude',
+  imageUrl: 'imageUrl',
   boundaries: 'boundaries',
   cadastralNumber: 'cadastralNumber'
 } as const
@@ -156,6 +158,22 @@ export const BioindicationRecordScalarFieldEnum = {
 } as const
 
 export type BioindicationRecordScalarFieldEnum = (typeof BioindicationRecordScalarFieldEnum)[keyof typeof BioindicationRecordScalarFieldEnum]
+
+
+export const WaterBodyProblemScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  waterBodyId: 'waterBodyId',
+  title: 'title',
+  description: 'description',
+  severity: 'severity',
+  status: 'status',
+  moderationNote: 'moderationNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WaterBodyProblemScalarFieldEnum = (typeof WaterBodyProblemScalarFieldEnum)[keyof typeof WaterBodyProblemScalarFieldEnum]
 
 
 export const SortOrder = {

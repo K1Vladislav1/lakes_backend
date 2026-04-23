@@ -29,10 +29,10 @@ export class PassportDto {
 
 export class CreateWaterBodyDto {
   @IsString()
-  name: string;
+  name!: string;
 
   @IsOptional() @IsString() district?: string;
-  @IsOptional() @IsString() locationDesc?: string;
+  @IsOptional() @IsString() imageUrl?: string;
   
   @IsOptional() @IsNumber() latitude?: number;
   @IsOptional() @IsNumber() longitude?: number;

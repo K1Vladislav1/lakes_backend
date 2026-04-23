@@ -380,7 +380,7 @@ export type BioindicationRecordGroupByOutputType = {
   _max: BioindicationRecordMaxAggregateOutputType | null
 }
 
-type GetBioindicationRecordGroupByPayload<T extends BioindicationRecordGroupByArgs> = Prisma.PrismaPromise<
+export type GetBioindicationRecordGroupByPayload<T extends BioindicationRecordGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BioindicationRecordGroupByOutputType, T['by']> &
       {
@@ -1942,6 +1942,11 @@ export type BioindicationRecordFindManyArgs<ExtArgs extends runtime.Types.Extens
    * Skip the first `n` BioindicationRecords.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of BioindicationRecords.
+   */
   distinct?: Prisma.BioindicationRecordScalarFieldEnum | Prisma.BioindicationRecordScalarFieldEnum[]
 }
 

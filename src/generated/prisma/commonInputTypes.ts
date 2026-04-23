@@ -51,6 +51,11 @@ export type EnumRoleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
 }
 
+export type BoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
 export type SortOrderInput = {
   sort: Prisma.SortOrder
   nulls?: Prisma.NullsOrder
@@ -100,6 +105,14 @@ export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type FloatNullableFilter<$PrismaModel = never> = {
@@ -205,6 +218,40 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumProblemSeverityFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemSeverity | Prisma.EnumProblemSeverityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemSeverityFilter<$PrismaModel> | $Enums.ProblemSeverity
+}
+
+export type EnumProblemStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemStatus | Prisma.EnumProblemStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemStatusFilter<$PrismaModel> | $Enums.ProblemStatus
+}
+
+export type EnumProblemSeverityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemSeverity | Prisma.EnumProblemSeverityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemSeverityWithAggregatesFilter<$PrismaModel> | $Enums.ProblemSeverity
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProblemSeverityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProblemSeverityFilter<$PrismaModel>
+}
+
+export type EnumProblemStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemStatus | Prisma.EnumProblemStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProblemStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProblemStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProblemStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -238,6 +285,11 @@ export type NestedEnumRoleFilter<$PrismaModel = never> = {
   in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
   notIn?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+}
+
+export type NestedBoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
 }
 
 export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -304,6 +356,14 @@ export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
 export type NestedFloatNullableFilter<$PrismaModel = never> = {
@@ -380,6 +440,40 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
+}
+
+export type NestedEnumProblemSeverityFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemSeverity | Prisma.EnumProblemSeverityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemSeverityFilter<$PrismaModel> | $Enums.ProblemSeverity
+}
+
+export type NestedEnumProblemStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemStatus | Prisma.EnumProblemStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemStatusFilter<$PrismaModel> | $Enums.ProblemStatus
+}
+
+export type NestedEnumProblemSeverityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemSeverity | Prisma.EnumProblemSeverityFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemSeverity[] | Prisma.ListEnumProblemSeverityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemSeverityWithAggregatesFilter<$PrismaModel> | $Enums.ProblemSeverity
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProblemSeverityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProblemSeverityFilter<$PrismaModel>
+}
+
+export type NestedEnumProblemStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProblemStatus | Prisma.EnumProblemStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProblemStatus[] | Prisma.ListEnumProblemStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProblemStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProblemStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProblemStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProblemStatusFilter<$PrismaModel>
 }
 
 

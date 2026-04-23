@@ -37,3 +37,8 @@ export type WaterBodyPassport = Prisma.WaterBodyPassportModel
  * 
  */
 export type BioindicationRecord = Prisma.BioindicationRecordModel
+/**
+ * Model WaterBodyProblem
+ * 
+ */
+export type WaterBodyProblem = Prisma.WaterBodyProblemModel
