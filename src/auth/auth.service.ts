@@ -19,12 +19,12 @@ export class AuthService {
   async register(data: RegisterDto) {
     const existingLogin = await this.usersService.findByLogin(data.login);
     if (existingLogin) {
-      throw new BadRequestException('User with this login already exists');
+      throw new BadRequestException('Пользователь с таким логином уже существует');
     }
 
     const existingEmail = await this.usersService.findByEmail(data.email);
     if (existingEmail) {
-      throw new BadRequestException('User with this email already exists');
+      throw new BadRequestException('Пользователь с таким email уже существует');
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 10);
@@ -56,17 +56,17 @@ export class AuthService {
     const user = await this.usersService.findByEmail(data.email);
 
     if (!user) {
-      throw new UnauthorizedException('Invalid email or password');
+      throw new UnauthorizedException('Неверный email или пароль');
     }
 
     if (!user.isActive) {
-      throw new UnauthorizedException('User is blocked');
+      throw new UnauthorizedException('Пользователь заблокирован');
     }
 
     const isPasswordValid = await bcrypt.compare(data.password, user.password);
 
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Invalid email or password');
+      throw new UnauthorizedException('Неверный email или пароль');
     }
 
     const { password, ...userWithoutPassword } = user;
@@ -88,21 +88,21 @@ export class AuthService {
     const user = await this.usersService.findByEmail(data.email);
 
     if (!user) {
-      throw new UnauthorizedException('Invalid email or password');
+      throw new UnauthorizedException('Неверный email или пароль');
     }
 
     if (!user.isActive) {
-      throw new UnauthorizedException('User is blocked');
+      throw new UnauthorizedException('Пользователь заблокирован');
     }
 
     const isPasswordValid = await bcrypt.compare(data.password, user.password);
 
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Invalid email or password');
+      throw new UnauthorizedException('Неверный email или пароль');
     }
 
     if (user.role !== 'ADMIN') {
-      throw new UnauthorizedException('Access is allowed for admin only');
+      throw new UnauthorizedException('Доступ разрешён только администратору');
     }
 
     const { password, ...userWithoutPassword } = user;
@@ -124,7 +124,7 @@ export class AuthService {
     const user = await this.usersService.findById(userId);
 
     if (!user || !user.isActive) {
-      throw new UnauthorizedException('Access denied');
+      throw new UnauthorizedException('Доступ запрещён');
     }
 
     return this.generateTokens(user.id, user.login, user.email, user.role);
