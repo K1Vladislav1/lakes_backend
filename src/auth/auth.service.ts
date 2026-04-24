@@ -19,12 +19,12 @@ export class AuthService {
   async register(data: RegisterDto) {
     const existingLogin = await this.usersService.findByLogin(data.login);
     if (existingLogin) {
-      throw new BadRequestException('Пользователь с таким логином уже существует');
+      throw new BadRequestException('User with this login already exists');
     }
 
     const existingEmail = await this.usersService.findByEmail(data.email);
     if (existingEmail) {
-      throw new BadRequestException('Пользователь с таким email уже существует');
+      throw new BadRequestException('User with this email already exists');
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 10);
@@ -52,78 +52,82 @@ export class AuthService {
     };
   }
 
-async login(data: LoginDto) {
-  const user = await this.usersService.findByEmail(data.email);
-
-  if (!user) {
-    throw new UnauthorizedException('Неверный email или пароль');
-  }
-
-  const isPasswordValid = await bcrypt.compare(data.password, user.password);
-
-  if (!isPasswordValid) {
-    throw new UnauthorizedException('Неверный email или пароль');
-  }
-
-  const { password, ...userWithoutPassword } = user;
-
-  const tokens = await this.generateTokens(
-    user.id,
-    user.login,
-    user.email,
-    user.role,
-  );
-
-  return {
-    user: userWithoutPassword,
-    tokens,
-  };
-}
-async adminLogin(data: LoginDto) {
-  const user = await this.usersService.findByEmail(data.email);
-
-  if (!user) {
-    throw new UnauthorizedException('Неверный email или пароль');
-  }
-
-  const isPasswordValid = await bcrypt.compare(data.password, user.password);
-
-  if (!isPasswordValid) {
-    throw new UnauthorizedException('Неверный email или пароль');
-  }
-
-  // ❗ ПРОВЕРКА РОЛИ
-  if (user.role !== 'ADMIN') {
-    throw new UnauthorizedException('Доступ разрешён только администратору');
-  }
-
-  const { password, ...userWithoutPassword } = user;
-
-  const tokens = await this.generateTokens(
-    user.id,
-    user.login,
-    user.email,
-    user.role,
-  );
-
-  return {
-    user: userWithoutPassword,
-    tokens,
-  };
-}
-  async refreshTokens(userId: string) {
-    const user = await this.usersService.findById(userId);
+  async login(data: LoginDto) {
+    const user = await this.usersService.findByEmail(data.email);
 
     if (!user) {
-      throw new UnauthorizedException('Доступ запрещён');
+      throw new UnauthorizedException('Invalid email or password');
     }
 
-    return this.generateTokens(
+    if (!user.isActive) {
+      throw new UnauthorizedException('User is blocked');
+    }
+
+    const isPasswordValid = await bcrypt.compare(data.password, user.password);
+
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('Invalid email or password');
+    }
+
+    const { password, ...userWithoutPassword } = user;
+
+    const tokens = await this.generateTokens(
       user.id,
       user.login,
       user.email,
       user.role,
     );
+
+    return {
+      user: userWithoutPassword,
+      tokens,
+    };
+  }
+
+  async adminLogin(data: LoginDto) {
+    const user = await this.usersService.findByEmail(data.email);
+
+    if (!user) {
+      throw new UnauthorizedException('Invalid email or password');
+    }
+
+    if (!user.isActive) {
+      throw new UnauthorizedException('User is blocked');
+    }
+
+    const isPasswordValid = await bcrypt.compare(data.password, user.password);
+
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('Invalid email or password');
+    }
+
+    if (user.role !== 'ADMIN') {
+      throw new UnauthorizedException('Access is allowed for admin only');
+    }
+
+    const { password, ...userWithoutPassword } = user;
+
+    const tokens = await this.generateTokens(
+      user.id,
+      user.login,
+      user.email,
+      user.role,
+    );
+
+    return {
+      user: userWithoutPassword,
+      tokens,
+    };
+  }
+
+  async refreshTokens(userId: string) {
+    const user = await this.usersService.findById(userId);
+
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException('Access denied');
+    }
+
+    return this.generateTokens(user.id, user.login, user.email, user.role);
   }
 
   private async generateTokens(
