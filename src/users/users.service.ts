@@ -51,6 +51,7 @@ export class UsersService {
         password: data.password,
         avatarUrl: data.avatarUrl,
         role: data.role ?? 'CLIENT',
+        isActive: data.isActive ?? true,
       },
     });
   }
@@ -68,6 +69,7 @@ export class UsersService {
         ...(password !== undefined && { password }),
         ...(data.avatarUrl !== undefined && { avatarUrl: data.avatarUrl }),
         ...(data.role !== undefined && { role: data.role }),
+        ...(data.isActive !== undefined && { isActive: data.isActive }),
       },
     });
   }

@@ -1,4 +1,11 @@
-import { IsEmail, IsIn, IsOptional, IsString, MinLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsEmail,
+  IsIn,
+  IsOptional,
+  IsString,
+  MinLength,
+} from 'class-validator';
 
 export class UpdateUserDto {
   @IsOptional()
@@ -20,6 +27,12 @@ export class UpdateUserDto {
   avatarUrl?: string;
 
   @IsOptional()
-  @IsIn(['ADMIN', 'CLIENT'], { message: 'Роль может быть только ADMIN или CLIENT' })
+  @IsIn(['ADMIN', 'CLIENT'], {
+    message: 'Роль может быть только ADMIN или CLIENT',
+  })
   role?: 'ADMIN' | 'CLIENT';
+
+  @IsOptional()
+  @IsBoolean({ message: 'isActive должен быть boolean' })
+  isActive?: boolean;
 }
